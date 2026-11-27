@@ -1,0 +1,6 @@
+{
+  "name": "Study Guide",
+  "description": "A clean, mobile-friendly study website for Class 6 to 10 students featuring subject notes, practice quizzes, and study tips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
