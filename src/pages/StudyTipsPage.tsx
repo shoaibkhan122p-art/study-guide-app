@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Pause, Play, RotateCcw } from 'lucide-react';
+import studyTipsFlatlayImg from '../assets/images/study_tips_flatlay_1795661772774.jpg';
 import { ResilientImage } from '../components/ResilientImage';
 import { STUDY_TIPS } from '../data/studyData';
 
@@ -151,7 +152,7 @@ export function StudyTipsPage() {
         <div className="lg:col-span-5 flex">
           <div className="w-full rounded-2xl overflow-hidden border border-slate-200 bg-white aspect-[4/3] lg:aspect-auto">
             <ResilientImage
-              src="/src/assets/images/study_tips_flatlay_1795661772774.jpg"
+              src={studyTipsFlatlayImg}
               alt="Overhead view of neat study flashcards, weekly planner, and blue mechanical pencil on a white desk"
               className="w-full h-full object-cover"
               fallbackTitle="Study Session Planner"

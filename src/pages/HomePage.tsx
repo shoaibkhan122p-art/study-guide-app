@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, CheckCircle2, ClipboardCheck, Lightbulb } from 'lucide-react';
+import heroStudyDeskImg from '../assets/images/hero_study_desk_1795661771797.jpg';
 import { ResilientImage } from '../components/ResilientImage';
 import { CLASS_OVERVIEWS, PRACTICE_QUIZZES, STUDY_NOTES, STUDY_TIPS } from '../data/studyData';
 import type { ClassGrade, PageRoute } from '../types/study';
@@ -85,7 +86,7 @@ export function HomePage({
             <div className="lg:col-span-5 flex">
               <div className="w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3] lg:aspect-auto">
                 <ResilientImage
-                  src="/src/assets/images/hero_study_desk_1795661771797.jpg"
+                  src={heroStudyDeskImg}
                   alt="Clean study desk with open mathematics notebook, blue fountain pen, geometry compass, and hardcover textbooks"
                   className="w-full h-full object-cover"
                   fallbackTitle="Organized Study Desk"
