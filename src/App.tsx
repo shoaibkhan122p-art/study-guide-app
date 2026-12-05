@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { AboutUsPage } from './pages/AboutUsPage';
 import { ClassesPage } from './pages/ClassesPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
@@ -153,6 +154,8 @@ export default function App() {
         )}
 
         {currentPage === 'study-tips' && <StudyTipsPage />}
+
+        {currentPage === 'about' && <AboutUsPage onNavigate={navigateTo} />}
 
         {currentPage === 'contact' && <ContactPage />}
 

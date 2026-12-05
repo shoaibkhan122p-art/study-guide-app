@@ -1,24 +1,28 @@
 export function PrivacyPolicyPage() {
   const sections = [
     {
-      title: '1. Information We Store Locally',
-      body: 'Study Guide works directly in your browser without requiring student registration or logins. When you mark a chapter as complete, save a practice quiz score, or check off items in the daily study checklist, that progress is saved only in your device’s local browser storage (localStorage). We do not upload your study scores to external servers.',
+      title: '1. No Personal Data Collection or Server Storage',
+      body: 'Study Guide is a static educational website. It does not require registration, login, or user accounts, and it does not have a backend server or database. We do not collect, upload, or store your name, email address, or personal details on any server.',
     },
     {
-      title: '2. Contact Form Submissions',
-      body: 'If you choose to submit a question or topic request through our Contact page, the name, email address, class level, and message you enter are used solely to read and respond to your inquiry. Please avoid sharing sensitive personal details such as home addresses or phone numbers in the message box.',
+      title: '2. Information Saved Locally on Your Device',
+      body: 'To help you keep track of your own study progress, this website uses your web browser’s local storage (localStorage) on your device. It saves three things locally: which chapter notes you marked as completed, your best practice quiz scores, and which items you checked in the daily study checklist. This information never leaves your device, and you can delete it anytime by clearing your browser’s site data.',
     },
     {
-      title: '3. Zero Third-Party Advertising or Trackers',
-      body: 'Study Guide is built as a calm, distraction-free learning space for Class 6 to 10 students. We do not display third-party behavioral advertisements, sell student data, or embed cross-site advertising trackers.',
+      title: '3. Contact Form Behavior',
+      body: 'The Contact page runs only inside your browser and does not send, upload, or save your form entries to any server, database, or email inbox. Anything you type into the Contact form stays only in temporary page memory and disappears when you refresh or leave the page.',
     },
     {
-      title: '4. Student & Minor Safety',
-      body: 'Because this website serves middle and high school learners, no public user profiles, comment sections, or direct peer messaging exist on the platform. Parents and guardians can clear all saved browser progress at any time by clearing site data in their web browser settings.',
+      title: '4. No Advertising, Tracking Cookies, or Analytics',
+      body: 'Study Guide does not display advertisements, sell or share user data, or use analytics scripts or tracking cookies.',
     },
     {
-      title: '5. Policy Updates & Contact',
-      body: 'If we introduce new study tools that change how data is handled, this Privacy Policy will be updated with clear plain-language explanations and a revised effective date. For any privacy questions, contact hello@studyguide.edu.',
+      title: '5. External Font Files',
+      body: 'This website loads its text fonts from Google Fonts when you open a page in your browser so the text is easy to read. No personal study progress or quiz answers are shared with that font request.',
+    },
+    {
+      title: '6. Changes to This Policy',
+      body: 'If new features are added in the future that change how data or browser storage works, this Privacy Policy will be updated to explain those changes clearly.',
     },
   ];
 
@@ -27,13 +31,13 @@ export function PrivacyPolicyPage() {
       <article className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-8">
         <header className="border-b border-slate-200 pb-6">
           <p className="text-sm font-medium text-blue-700">
-            Privacy Policy &middot; Updated November 2026
+            Privacy Policy &middot; Updated December 2026
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1 tracking-tight text-balance">
             Your Privacy on Study Guide
           </h1>
           <p className="text-base text-slate-600 mt-3 leading-relaxed">
-            This policy explains in plain language how Study Guide handles browser storage, contact inquiries, and student safety.
+            This page explains in plain, simple English what information Study Guide uses and how your privacy is protected.
           </p>
         </header>
 

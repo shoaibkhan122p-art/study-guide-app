@@ -13,6 +13,7 @@ export type PageRoute =
   | 'notes'
   | 'quizzes'
   | 'study-tips'
+  | 'about'
   | 'contact'
   | 'privacy';
 

@@ -115,6 +115,17 @@ export function Navbar({ currentPage, onNavigate, onStartQuiz }: NavbarProps) {
           ))}
           <button
             type="button"
+            onClick={() => handleLinkClick('about')}
+            className={`w-full text-left px-3 min-h-[44px] rounded-lg text-sm font-medium flex items-center transition-colors cursor-pointer ${
+              currentPage === 'about'
+                ? 'bg-blue-50 text-blue-700'
+                : 'text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            About Us
+          </button>
+          <button
+            type="button"
             onClick={() => handleLinkClick('privacy')}
             className={`w-full text-left px-3 min-h-[44px] rounded-lg text-sm font-medium flex items-center transition-colors cursor-pointer ${
               currentPage === 'privacy'

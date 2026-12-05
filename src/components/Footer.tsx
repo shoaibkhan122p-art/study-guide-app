@@ -81,16 +81,16 @@ export function Footer({ onNavigate, onSelectClass }: FooterProps) {
 
           <div>
             <h3 className="font-display text-sm font-semibold text-slate-900 mb-3">
-              Support &amp; Trust
+              About &amp; Policies
             </h3>
             <ul className="space-y-2">
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('contact')}
+                  onClick={() => onNavigate('about')}
                   className="text-sm text-slate-600 hover:text-blue-700 transition-colors py-0.5 cursor-pointer"
                 >
-                  Contact Us
+                  About Us
                 </button>
               </li>
               <li>
@@ -102,6 +102,15 @@ export function Footer({ onNavigate, onSelectClass }: FooterProps) {
                   Privacy Policy
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="text-sm text-slate-600 hover:text-blue-700 transition-colors py-0.5 cursor-pointer"
+                >
+                  Contact Us
+                </button>
+              </li>
             </ul>
           </div>
         </div>
@@ -109,6 +118,14 @@ export function Footer({ onNavigate, onSelectClass }: FooterProps) {
         <div className="border-t border-slate-200 mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p>&copy; {new Date().getFullYear()} Study Guide. Built for clear, focused learning.</p>
           <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => onNavigate('about')}
+              className="hover:text-blue-700 transition-colors cursor-pointer"
+            >
+              About Us
+            </button>
+            <span aria-hidden="true">&middot;</span>
             <button
               type="button"
               onClick={() => onNavigate('privacy')}
