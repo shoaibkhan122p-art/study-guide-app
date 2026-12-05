@@ -150,6 +150,7 @@ export default function App() {
             quizBestScores={quizBestScores}
             onSelectQuiz={setActiveQuizId}
             onSaveScore={handleSaveScore}
+            onOpenNote={handleOpenNote}
           />
         )}
 

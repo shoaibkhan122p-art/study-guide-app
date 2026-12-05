@@ -58,9 +58,11 @@ export interface PracticeQuiz {
   id: string;
   grade: ClassGrade;
   subject: SubjectName;
+  chapterNumber: number;
   title: string;
   description: string;
   estimatedMinutes: number;
+  relatedNoteId?: string;
   questions: QuizQuestion[];
 }
 

@@ -48,7 +48,7 @@ export function NotesPage({
         note.summary.toLowerCase().includes(q) ||
         note.subject.toLowerCase().includes(q)
       );
-    });
+    }).sort((a, b) => a.grade - b.grade || a.chapterNumber - b.chapterNumber);
   }, [gradeFilter, subjectFilter, searchQuery]);
 
   if (activeNote) {
@@ -281,7 +281,7 @@ export function NotesPage({
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500 tabular-nums">
                     <span>
-                      Class {note.grade} &middot; {note.subject} &middot; {note.readMinutes} min
+                      Class {note.grade} &middot; {note.subject} &middot; Ch. {note.chapterNumber} &middot; {note.readMinutes} min
                     </span>
                     {isCompleted && (
                       <span className="text-blue-700 font-medium inline-flex items-center gap-1">

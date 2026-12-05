@@ -7,14 +7,15 @@ import {
   RotateCcw,
   XCircle,
 } from 'lucide-react';
-import { PRACTICE_QUIZZES } from '../data/studyData';
-import type { ClassGrade } from '../types/study';
+import { PRACTICE_QUIZZES, SUBJECTS } from '../data/studyData';
+import type { ClassGrade, SubjectName } from '../types/study';
 
 interface QuizzesPageProps {
   activeQuizId: string | null;
   quizBestScores: Record<string, number>;
   onSelectQuiz: (quizId: string | null) => void;
   onSaveScore: (quizId: string, scorePercent: number) => void;
+  onOpenNote?: (noteId: string) => void;
 }
 
 const GRADES: ('all' | ClassGrade)[] = ['all', 6, 7, 8, 9, 10];
@@ -24,8 +25,10 @@ export function QuizzesPage({
   quizBestScores,
   onSelectQuiz,
   onSaveScore,
+  onOpenNote,
 }: QuizzesPageProps) {
   const [gradeFilter, setGradeFilter] = useState<'all' | ClassGrade>('all');
+  const [subjectFilter, setSubjectFilter] = useState<'all' | SubjectName>('all');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [checkedQuestions, setCheckedQuestions] = useState<Record<string, boolean>>({});
@@ -37,10 +40,12 @@ export function QuizzesPage({
   );
 
   const filteredQuizzes = useMemo(() => {
-    return PRACTICE_QUIZZES.filter((q) =>
-      gradeFilter === 'all' ? true : q.grade === gradeFilter
-    );
-  }, [gradeFilter]);
+    return PRACTICE_QUIZZES.filter((q) => {
+      if (gradeFilter !== 'all' && q.grade !== gradeFilter) return false;
+      if (subjectFilter !== 'all' && q.subject !== subjectFilter) return false;
+      return true;
+    }).sort((a, b) => a.grade - b.grade || a.chapterNumber - b.chapterNumber);
+  }, [gradeFilter, subjectFilter]);
 
   const startQuiz = (quizId: string) => {
     setCurrentIndex(0);
@@ -86,8 +91,8 @@ export function QuizzesPage({
           </button>
 
           <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 text-center">
-            <p className="text-sm font-medium text-blue-700">
-              Class {activeQuiz.grade} &middot; {activeQuiz.subject}
+            <p className="text-sm font-medium text-blue-700 tabular-nums">
+              Class {activeQuiz.grade} &middot; {activeQuiz.subject} &middot; Chapter {activeQuiz.chapterNumber}
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
               {activeQuiz.title}
@@ -124,6 +129,15 @@ export function QuizzesPage({
               >
                 <span>Choose Another Quiz</span>
               </button>
+              {activeQuiz.relatedNoteId && onOpenNote && (
+                <button
+                  type="button"
+                  onClick={() => onOpenNote(activeQuiz.relatedNoteId!)}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors cursor-pointer"
+                >
+                  <span>Review Chapter Notes</span>
+                </button>
+              )}
             </div>
           </section>
 
@@ -202,7 +216,7 @@ export function QuizzesPage({
           <div>
             <div className="flex items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 tabular-nums">
               <span>
-                Class {activeQuiz.grade} &middot; {activeQuiz.subject}
+                Class {activeQuiz.grade} &middot; {activeQuiz.subject} &middot; Chapter {activeQuiz.chapterNumber}
               </span>
               <span className="font-semibold text-blue-800">
                 Question {currentIndex + 1} of {questions.length}
@@ -370,25 +384,60 @@ export function QuizzesPage({
         </p>
       </div>
 
-      {/* Grade Filter */}
-      <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-slate-200 rounded-xl">
-        {GRADES.map((grade) => {
-          const active = gradeFilter === grade;
-          return (
-            <button
-              key={String(grade)}
-              type="button"
-              onClick={() => setGradeFilter(grade)}
-              className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                active
-                  ? 'bg-blue-700 text-white'
-                  : 'text-slate-600 hover:text-blue-700 hover:bg-blue-50'
-              }`}
-            >
-              {grade === 'all' ? 'All Classes' : `Class ${grade}`}
-            </button>
-          );
-        })}
+      {/* Class & Subject Filters */}
+      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-slate-500 mr-1">Class:</span>
+          {GRADES.map((grade) => {
+            const active = gradeFilter === grade;
+            return (
+              <button
+                key={String(grade)}
+                type="button"
+                onClick={() => setGradeFilter(grade)}
+                className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active
+                    ? 'bg-blue-700 text-white'
+                    : 'bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-700'
+                }`}
+              >
+                {grade === 'all' ? 'All Classes' : `Class ${grade}`}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+          <span className="text-xs font-semibold text-slate-500 mr-1">Subject:</span>
+          <button
+            type="button"
+            onClick={() => setSubjectFilter('all')}
+            className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              subjectFilter === 'all'
+                ? 'bg-blue-700 text-white'
+                : 'bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-700'
+            }`}
+          >
+            All Subjects
+          </button>
+          {SUBJECTS.map((subj) => {
+            const active = subjectFilter === subj;
+            return (
+              <button
+                key={subj}
+                type="button"
+                onClick={() => setSubjectFilter(subj)}
+                className={`px-3.5 py-2 min-h-[40px] rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active
+                    ? 'bg-blue-700 text-white'
+                    : 'bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-700'
+                }`}
+              >
+                {subj}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -402,7 +451,7 @@ export function QuizzesPage({
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-500 tabular-nums">
                   <span>
-                    Class {quiz.grade} &middot; {quiz.subject} &middot; {quiz.questions.length} Questions
+                    Class {quiz.grade} &middot; {quiz.subject} &middot; Ch. {quiz.chapterNumber} &middot; {quiz.questions.length} Qs
                   </span>
                   {bestScore !== undefined && (
                     <span className="font-semibold text-blue-700">Best: {bestScore}%</span>
